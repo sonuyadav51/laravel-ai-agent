@@ -1,0 +1,6 @@
+{
+  "name": "laravel-ai-agent",
+  "description": "Skills and a reviewer agent for building controlled AI agents in Laravel with sonuyadav/laravel-ai-agent.",
+  "version": "0.1.0",
+  "author": { "name": "Sonu Yadav", "url": "https://sonuyadav.in" }
+}

@@ -1,0 +1,12 @@
+name: leak-guard
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block private names and secret files
+        run: |
+          if git ls-files | grep -Ei '(^|/)\.env|\.pem$|\.key$|id_rsa|credentials' | grep -Ev '(^|/)\.env\.(example|sample|dist)$'; then exit 1; fi
+          P="vos""aire|shopi""agents|catalog-""agent"
+          if git grep -Ein "$P"; then exit 1; fi

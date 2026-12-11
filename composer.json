@@ -1,0 +1,57 @@
+{
+    "name": "sonuyadav/laravel-ai-agent",
+    "description": "Controlled AI agents for Laravel: tool calling with Claude or OpenAI, human approval for risky actions, queued runs, limits, run logs and retention.",
+    "keywords": [
+        "laravel",
+        "ai",
+        "agent",
+        "llm",
+        "claude",
+        "anthropic",
+        "openai",
+        "tool-calling",
+        "human-in-the-loop"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sonu Yadav",
+            "homepage": "https://sonuyadav.in"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/queue": "^12.0|^13.0",
+        "illuminate/console": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SonuYadav\\AiAgent\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SonuYadav\\AiAgent\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SonuYadav\\AiAgent\\AiAgentServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

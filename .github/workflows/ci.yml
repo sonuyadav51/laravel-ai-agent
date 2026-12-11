@@ -1,0 +1,42 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { php: '8.3', laravel: '12.*', testbench: '10.*' }
+          - { php: '8.4', laravel: '13.*', testbench: '11.*' }
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, mbstring
+          coverage: none
+      - run: composer require "illuminate/support:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
+      - run: composer update --no-interaction --prefer-dist
+      - run: vendor/bin/phpunit
+  real-app:
+    runs-on: ubuntu-latest
+    name: Installs into a fresh Laravel app
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: package }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', extensions: 'pdo_sqlite, mbstring', coverage: none }
+      - run: composer create-project laravel/laravel app --no-interaction --prefer-dist
+      - working-directory: app
+        run: |
+          composer config repositories.local '{"type":"path","url":"../package","options":{"symlink":false}}'
+          composer require "sonuyadav/laravel-ai-agent:*@dev" --no-interaction
+          php artisan migrate --force
+          php artisan ai-agent:prune
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No em or en dashes
+        run: "! grep -rnP '[\\x{2013}\\x{2014}]' --include=*.md --include=*.php ."
