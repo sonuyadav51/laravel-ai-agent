@@ -1,0 +1,15 @@
+{
+  "name": "laravel-ai-agent",
+  "owner": { "name": "Sonu Yadav", "url": "https://sonuyadav.in" },
+  "metadata": { "description": "Claude Code plugin for building controlled AI agents in Laravel with sonuyadav/laravel-ai-agent." },
+  "plugins": [
+    {
+      "name": "laravel-ai-agent",
+      "source": "./plugin",
+      "description": "Skills and a reviewer agent for building controlled AI agents in Laravel with sonuyadav/laravel-ai-agent.",
+      "version": "0.1.0",
+      "author": { "name": "Sonu Yadav" },
+      "license": "MIT"
+    }
+  ]
+}
